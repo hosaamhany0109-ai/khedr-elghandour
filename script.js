@@ -4,6 +4,7 @@ window.addEventListener("load", () => {
         setTimeout(() => { loader.style.opacity = "0"; loader.style.visibility = "hidden"; }, 700);
     }
     revealElements();
+    loadSavedReviews();
 });
 
 function triggerFlash() {
@@ -27,7 +28,8 @@ const translations = {
         cv_skl_t: "المهارات:", cv_skl: "تصوير الأعراس، البورتريه، الفعاليات والمؤتمرات، التصوير التجاري، والمعالجة اللونية الاحترافية",
         stat_1: "جلسة تصوير", stat_2: "دول عربية", stat_3: "جودة واحترافية", gal_sub: "أعمالي الفوتوغرافية",
         gal_title: "معرض الصور المختارة", gal_more: "عرض المزيد من الصور",
-        rev_sub: "ثقة عملائنا", rev_title: "ماذا يقول العملاء عن عدستي؟",
+        rev_sub: "ثقة عملائنا", rev_title: "ماذا يقول العملاء عن شغلي؟",
+        add_rev_title: "شاركنا رأيك في شغلي", add_rev_btn: "نشر الرأي الآن",
         rev_1: '"تصوير فوق الخيال والتزام تام بالمواعيد، الصور طلعت كأنها لوحات سينمائية. شكراً أستاذ خضر!"',
         rev_author1: "أحمد المنصوري - الإمارات",
         rev_2: '"أفضل مصور تعاملت معاه في تغطية الفعاليات، دقة في الإضاءة وسرعة في تسليم الصور بجودة عالية."',
@@ -50,7 +52,8 @@ const translations = {
         cv_skl_t: "Skills:", cv_skl: "Weddings, Portraits, Corporate Events, Commercial Photography & High-End Retouching",
         stat_1: "Photo Sessions", stat_2: "Countries", stat_3: "Quality & Creativity", gal_sub: "My Portfolio",
         gal_title: "Selected Works", gal_more: "Load More Photos",
-        rev_sub: "Client Trust", rev_title: "Client Testimonials",
+        rev_sub: "Client Trust", rev_title: "What Clients Say About My Work",
+        add_rev_title: "Share Your Review About My Work", add_rev_btn: "Post Review Now",
         rev_1: '"Beyond imagination photography and punctual commitment, the photos look like cinematic paintings. Thank you Khedr!"',
         rev_author1: "Ahmed Al Mansoori - UAE",
         rev_2: '"Best photographer I worked with for event coverage, accurate lighting and fast delivery in high quality."',
@@ -73,7 +76,8 @@ const translations = {
         cv_skl_t: "Навыки:", cv_skl: "Свадебная съемка, портреты, мероприятия, коммерческая съемка и ретушь",
         stat_1: "Фотосессий", stat_2: "Стран", stat_3: "Качество и стиль", gal_sub: "Портфолио",
         gal_title: "Избранные фото", gal_more: "Показать больше",
-        rev_sub: "Доверие клиентов", rev_title: "Отзывы клиентов",
+        rev_sub: "Доверие клиентов", rev_title: "Что клиенты говорят о моей работе",
+        add_rev_title: "Оставьте свой отзыв о работе", add_rev_btn: "Опубликовать отзыв",
         rev_1: '"Фотографии превзошли все ожидания, настоящие кинокадры. Спасибо большое, Хедр!"',
         rev_author1: "Ахмед Аль-Мансури - ОАЭ",
         rev_2: '"Лучший фотограф для мероприятий, идеальный свет и быстрая отдача фото."',
@@ -95,6 +99,48 @@ function setLang(lang) {
         const key = el.getAttribute("data-i18n");
         if (translations[lang][key]) el.innerHTML = translations[lang][key];
     });
+}
+
+function addNewReview() {
+    const name = document.getElementById("revName").value.trim();
+    const stars = document.getElementById("revStars").value;
+    const text = document.getElementById("revText").value.trim();
+
+    if (!name || !text) {
+        alert("من فضلك اكتب اسمك ورأيك أولاً!");
+        return;
+    }
+
+    const reviewObj = { name, stars, text };
+    renderReviewCard(reviewObj);
+
+    const saved = JSON.parse(localStorage.getItem("khedr_reviews") || "[]");
+    saved.push(reviewObj);
+    localStorage.setItem("khedr_reviews", JSON.stringify(saved));
+
+    document.getElementById("revName").value = "";
+    document.getElementById("revText").value = "";
+
+    const waMsg = `تقييم جديد على موقعك من (${name}):\nالتقييم: ${stars}\nالرأي: "${text}"`;
+    window.open("https://" + "wa.me/201002237492?text=" + encodeURIComponent(waMsg), "_blank");
+}
+
+function renderReviewCard(rev) {
+    const grid = document.getElementById("reviewsGrid");
+    const card = document.createElement("div");
+    card.className = "rev-card";
+    card.innerHTML = `
+        <span class="new-badge">رأي جديد</span>
+        <div class="stars">${rev.stars}</div>
+        <p>"${rev.text}"</p>
+        <h4>${rev.name}</h4>
+    `;
+    grid.prepend(card);
+}
+
+function loadSavedReviews() {
+    const saved = JSON.parse(localStorage.getItem("khedr_reviews") || "[]");
+    saved.forEach(rev => renderReviewCard(rev));
 }
 
 const totalPhotos = 56;

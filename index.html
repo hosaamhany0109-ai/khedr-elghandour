@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cloudflare.com">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body oncontextmenu="return false;">
 
     <div id="scrollProgress"></div>
     <div id="cameraFlash"></div>
@@ -67,7 +67,7 @@
             </div>
             
             <div class="hero-img-box">
-                <img src="my.jpg" alt="Khedr Elghandour" class="profile-pic">
+                <img src="my.jpg?v=2" alt="Khedr Elghandour" class="profile-pic">
                 <div class="cv-under-photo">
                     <button onclick="openCV()" class="pink-btn cv-btn">
                         <i class="fa-solid fa-id-card"></i> <span data-i18n="cv_btn">السيرة الذاتية (CV)</span>
@@ -96,9 +96,10 @@
     <section id="reviews" class="reviews-sec reveal">
         <div class="sec-head">
             <span data-i18n="rev_sub">ثقة عملائنا</span>
-            <h2 data-i18n="rev_title">ماذا يقول العملاء عن عدستي؟</h2>
+            <h2 data-i18n="rev_title">ماذا يقول العملاء عن شغلي؟</h2>
         </div>
-        <div class="reviews-grid">
+
+        <div class="reviews-grid" id="reviewsGrid">
             <div class="rev-card">
                 <div class="stars">★★★★★</div>
                 <p data-i18n="rev_1">"تصوير فوق الخيال والتزام تام بالمواعيد، الصور طلعت كأنها لوحات سينمائية. شكراً أستاذ خضر!"</p>
@@ -113,6 +114,22 @@
                 <div class="stars">★★★★★</div>
                 <p data-i18n="rev_3">"ذوق رفيع واحترافية عالية في التعامل، انصح أي شخص يبحث عن التميز بالتعامل مع خضر الغندور."</p>
                 <h4 data-i18n="rev_author3">سالم البلوشي - سلطنة عُمان</h4>
+            </div>
+        </div>
+
+        <div class="add-review-box">
+            <h3 data-i18n="add_rev_title">شاركنا رأيك في شغلي</h3>
+            <div class="rev-form">
+                <input type="text" id="revName" placeholder="الاسم والدولة (مثال: محمد - مصر)">
+                <select id="revStars">
+                    <option value="★★★★★">★★★★★ (5/5 ممتاز)</option>
+                    <option value="★★★★☆">★★★★☆ (4/5 رائع)</option>
+                    <option value="★★★☆☆">★★★☆☆ (3/5 جيد جداً)</option>
+                </select>
+                <textarea id="revText" rows="3" placeholder="اكتب رأيك وتجربتك هنا..."></textarea>
+                <button onclick="addNewReview()" class="pink-btn full">
+                    <i class="fa-solid fa-paper-plane"></i> <span data-i18n="add_rev_btn">نشر الرأي الآن</span>
+                </button>
             </div>
         </div>
     </section>
