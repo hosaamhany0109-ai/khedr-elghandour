@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خضر الغندور | Khedr Elghandour</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" data-i18n="logo">خضر <span>الغندور</span></div>
+        
+        <!-- أزرار تبديل اللغات الثلاث -->
+        <div class="lang-switcher">
+            <button onclick="setLang('ar')" class="lang-btn active" id="btn-ar">عربي</button>
+            <button onclick="setLang('en')" class="lang-btn" id="btn-en">EN</button>
+            <button onclick="setLang('ru')" class="lang-btn" id="btn-ru">RU</button>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="toggleMenu()" data-i18n="nav_home">الرئيسية</a></li>
+            <li><a href="#about" onclick="toggleMenu()" data-i18n="nav_about">من أنا</a></li>
+            <li><a href="#gallery" onclick="toggleMenu()" data-i18n="nav_gallery">المعرض</a></li>
+            <li><a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">تواصل معي</a></li>
+        </ul>
+        <button class="gold-btn nav-cta" onclick="openBooking()" data-i18n="nav_book">احجز جلسة</button>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <span class="tag"><i class="fa-solid fa-camera"></i> <span data-i18n="hero_tag">عدسة توثق اللحظة</span></span>
+                <h1 data-i18n="hero_name">خضر <span>الغندور</span></h1>
+                <p data-i18n="hero_desc">مصور فوتوغرافي محترف بخبرة ميدانية في توثيق أرقى الفعاليات والجلسات بين مصر، عُمان، البحرين، قطر، السعودية، والإمارات.</p>
+                <div class="hero-btns">
+                    <button onclick="openBooking()" class="gold-btn"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="hero_btn1">احجز جلستك الآن</span></button>
+                    <a href="#gallery" class="outline-btn" data-i18n="hero_btn2">تصفح المعرض</a>
+                </div>
+            </div>
+            <div class="hero-img-box">
+                <img src="me.jpg" alt="Khedr Elghandour" class="profile-pic">
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="stats-bar">
+        <div class="stat"><h3>+500</h3><p data-i18n="stat_1">جلسة تصوير</p></div>
+        <div class="stat"><h3>6</h3><p data-i18n="stat_2">دول عربية</p></div>
+        <div class="stat"><h3>100%</h3><p data-i18n="stat_3">جودة واحترافية</p></div>
+    </section>
+
+    <section id="gallery" class="gallery-sec">
+        <div class="sec-head">
+            <span data-i18n="gal_sub">أعمالي الفوتوغرافية</span>
+            <h2 data-i18n="gal_title">معرض الصور المختارة</h2>
+        </div>
+        <div class="masonry-grid" id="galleryGrid"></div>
+        <div class="load-more-box">
+            <button id="loadMoreBtn" onclick="loadMorePhotos()" class="outline-btn" data-i18n="gal_more">عرض المزيد من الصور</button>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 data-i18n="foot_title">تواصل مع خضر الغندور مباشرة</h2>
+        <div class="social-row">
+            <a href="#" onclick="openSocial('wa_eg'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_eg">واتساب مصر</span></a>
+            <a href="#" onclick="openSocial('wa_ae'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_ae">واتساب الإمارات</span></a>
+            <a href="#" onclick="openSocial('ig'); return false;" class="s-card"><i class="fa-brands fa-instagram"></i> <span data-i18n="ig">إنستجرام</span></a>
+            <a href="#" onclick="openSocial('fb'); return false;" class="s-card"><i class="fa-brands fa-facebook-f"></i> <span data-i18n="fb">فيسبوك</span></a>
+        </div>
+        <p class="copy" data-i18n="copy">جميع الحقوق محفوظة &copy; 2027 | خضر الغندور</p>
+    </footer>
+
+    <a href="#" onclick="openSocial('wa_eg'); return false;" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <div class="modal" id="lightbox" onclick="closeBox()">
+        <span class="close">&times;</span>
+        <img id="lightImg" src="">
+    </div>
+
+    <div class="modal" id="bookModal">
+        <div class="book-card">
+            <span class="close" onclick="closeBooking()">&times;</span>
+            <h3 data-i18n="book_title">حجز جلسة تصوير</h3>
+            <input type="text" id="cName" placeholder="الاسم الكريم / Name / Имя">
+            <select id="cCountry">
+                <option value="Egypt / مصر">مصر / Egypt / Египет</option>
+                <option value="UAE / الإمارات">الإمارات / UAE / ОАЭ</option>
+                <option value="Oman / عُمان">عُمان / Oman / Оман</option>
+                <option value="Saudi Arabia / السعودية">السعودية / KSA / Саудовская Аравия</option>
+                <option value="Qatar / قطر">قطر / Qatar / Катар</option>
+                <option value="Bahrain / البحرين">البحرين / Bahrain / Бахрейн</option>
+            </select>
+            <select id="waDest">
+                <option value="201002237492">واتساب مصر (+20)</option>
+                <option value="971566740328">واتساب الإمارات (+971)</option>
+            </select>
+            <button onclick="sendBooking()" class="gold-btn full" data-i18n="book_send">إرسال الطلب عبر واتساب</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
