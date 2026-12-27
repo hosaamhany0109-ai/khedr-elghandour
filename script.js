@@ -1,19 +1,31 @@
 window.addEventListener("load", () => {
     const loader = document.getElementById("preloader");
     if (loader) {
-        setTimeout(() => { loader.style.opacity = "0"; loader.style.visibility = "hidden"; }, 800);
+        setTimeout(() => { loader.style.opacity = "0"; loader.style.visibility = "hidden"; }, 700);
     }
     revealElements();
 });
+
+function triggerFlash() {
+    const flash = document.getElementById("cameraFlash");
+    if (flash) {
+        flash.style.opacity = "0.95";
+        setTimeout(() => { flash.style.opacity = "0"; }, 250);
+    }
+}
 
 const translations = {
     ar: {
         logo: "خضر <span>الغندور</span>", nav_home: "الرئيسية", nav_about: "من أنا",
         nav_gallery: "المعرض", nav_reviews: "آراء العملاء", nav_contact: "تواصل معي",
-        nav_book: "احجز جلسة", hero_tag: "عدسة توثق اللحظة", hero_name: "خضر <span>الغندور</span>",
+        nav_book: "للحجز الآن", hero_tag: "عدسة توثق اللحظة", hero_name: "خضر <span>الغندور</span>",
         hero_desc: "مصور فوتوغرافي محترف بخبرة ميدانية في توثيق أرقى الفعاليات والجلسات بين مصر، عُمان، البحرين، قطر، السعودية، والإمارات.",
-        hero_btn1: "احجز جلستك الآن", hero_btn2: "تصفح المعرض", stat_1: "جلسة تصوير",
-        stat_2: "دول عربية", stat_3: "جودة واحترافية", gal_sub: "أعمالي الفوتوغرافية",
+        hero_btn1: "للحجز الآن", hero_btn2: "تصفح المعرض", cv_btn: "السيرة الذاتية (CV)",
+        cv_title: "السيرة الذاتية | خضر الغندور", cv_job_t: "التخصص:", cv_job: "مصور فوتوغرافي محترف وصانع محتوى بصري",
+        cv_exp_t: "الخبرة الميدانية:", cv_exp: "أكثر من 500 جلسة وتغطية احترافية",
+        cv_loc_t: "نطاق العمل الدولي:", cv_loc: "مصر • الإمارات • سلطنة عُمان • السعودية • قطر • البحرين",
+        cv_skl_t: "المهارات:", cv_skl: "تصوير الأعراس، البورتريه، الفعاليات والمؤتمرات، التصوير التجاري، والمعالجة اللونية الاحترافية",
+        stat_1: "جلسة تصوير", stat_2: "دول عربية", stat_3: "جودة واحترافية", gal_sub: "أعمالي الفوتوغرافية",
         gal_title: "معرض الصور المختارة", gal_more: "عرض المزيد من الصور",
         rev_sub: "ثقة عملائنا", rev_title: "ماذا يقول العملاء عن عدستي؟",
         rev_1: '"تصوير فوق الخيال والتزام تام بالمواعيد، الصور طلعت كأنها لوحات سينمائية. شكراً أستاذ خضر!"',
@@ -23,16 +35,20 @@ const translations = {
         rev_3: '"ذوق رفيع واحترافية عالية في التعامل، انصح أي شخص يبحث عن التميز بالتعامل مع خضر الغندور."',
         rev_author3: "سالم البلوشي - سلطنة عُمان",
         foot_title: "تواصل مع خضر الغندور مباشرة", wa_eg: "واتساب مصر", wa_ae: "واتساب الإمارات",
-        ig: "إنستجرام", fb: "فيسبوك", copy: "جميع الحقوق محفوظة © 2027 | خضر الغندور",
-        book_title: "حجز جلسة تصوير", book_send: "إرسال الطلب عبر واتساب"
+        ig: "إنستجرام", fb: "فيسبوك", share_btn: "مشاركة الموقع", copy: "جميع الحقوق محفوظة © 2027 | خضر الغندور",
+        book_title: "للحجز الآن", book_send: "إرسال الطلب عبر واتساب"
     },
     en: {
         logo: "Khedr <span>Elghandour</span>", nav_home: "Home", nav_about: "About",
         nav_gallery: "Gallery", nav_reviews: "Reviews", nav_contact: "Contact",
-        nav_book: "Book Session", hero_tag: "Capturing Moments", hero_name: "Khedr <span>Elghandour</span>",
+        nav_book: "Book Now", hero_tag: "Capturing Moments", hero_name: "Khedr <span>Elghandour</span>",
         hero_desc: "Professional photographer with experience across Egypt, Oman, Bahrain, Qatar, Saudi Arabia, and the UAE.",
-        hero_btn1: "Book Your Session", hero_btn2: "Explore Gallery", stat_1: "Photo Sessions",
-        stat_2: "Countries", stat_3: "Quality & Creativity", gal_sub: "My Portfolio",
+        hero_btn1: "Book Now", hero_btn2: "Explore Gallery", cv_btn: "Curriculum Vitae (CV)",
+        cv_title: "CV | Khedr Elghandour", cv_job_t: "Specialty:", cv_job: "Professional Photographer & Visual Content Creator",
+        cv_exp_t: "Experience:", cv_exp: "500+ Professional Sessions & Event Coverages",
+        cv_loc_t: "Countries:", cv_loc: "Egypt • UAE • Oman • Saudi Arabia • Qatar • Bahrain",
+        cv_skl_t: "Skills:", cv_skl: "Weddings, Portraits, Corporate Events, Commercial Photography & High-End Retouching",
+        stat_1: "Photo Sessions", stat_2: "Countries", stat_3: "Quality & Creativity", gal_sub: "My Portfolio",
         gal_title: "Selected Works", gal_more: "Load More Photos",
         rev_sub: "Client Trust", rev_title: "Client Testimonials",
         rev_1: '"Beyond imagination photography and punctual commitment, the photos look like cinematic paintings. Thank you Khedr!"',
@@ -42,16 +58,20 @@ const translations = {
         rev_3: '"High taste and great professionalism, I recommend Khedr Elghandour to everyone."',
         rev_author3: "Salem Al Balushi - Oman",
         foot_title: "Contact Khedr Directly", wa_eg: "WhatsApp Egypt", wa_ae: "WhatsApp UAE",
-        ig: "Instagram", fb: "Facebook", copy: "All Rights Reserved © 2027 | Khedr Elghandour",
-        book_title: "Book a Session", book_send: "Send via WhatsApp"
+        ig: "Instagram", fb: "Facebook", share_btn: "Share Portfolio", copy: "All Rights Reserved © 2027 | Khedr Elghandour",
+        book_title: "Book Now", book_send: "Send via WhatsApp"
     },
     ru: {
         logo: "Хедр <span>Эльгандур</span>", nav_home: "Главная", nav_about: "Обо мне",
         nav_gallery: "Галерея", nav_reviews: "Отзывы", nav_contact: "Контакты",
         nav_book: "Забронировать", hero_tag: "Искусство в кадре", hero_name: "Хедр <span>Эльгандур</span>",
         hero_desc: "Профессиональный фотограф с опытом съемки в Египте, Омане, Бахрейне, Катаре, Саудовской Аравии и ОАЭ.",
-        hero_btn1: "Заказать фотосессию", hero_btn2: "Смотреть работы", stat_1: "Фотосессий",
-        stat_2: "Стран", stat_3: "Качество и стиль", gal_sub: "Портфолио",
+        hero_btn1: "Забронировать", hero_btn2: "Смотреть работы", cv_btn: "Резюме (CV)",
+        cv_title: "Резюме | Хедр Эльгандур", cv_job_t: "Специализация:", cv_job: "Профессиональный фотограф и визуальный креатор",
+        cv_exp_t: "Опыт работы:", cv_exp: "Более 500 фотосессий и мероприятий",
+        cv_loc_t: "География:", cv_loc: "Египет • ОАЭ • Оман • Саудовская Аравия • Катар • Бахрейн",
+        cv_skl_t: "Навыки:", cv_skl: "Свадебная съемка, портреты, мероприятия, коммерческая съемка и ретушь",
+        stat_1: "Фотосессий", stat_2: "Стран", stat_3: "Качество и стиль", gal_sub: "Портфолио",
         gal_title: "Избранные фото", gal_more: "Показать больше",
         rev_sub: "Доверие клиентов", rev_title: "Отзывы клиентов",
         rev_1: '"Фотографии превзошли все ожидания, настоящие кинокадры. Спасибо большое, Хедр!"',
@@ -61,11 +81,10 @@ const translations = {
         rev_3: '"Высокий профессионализм и отличный вкус. Рекомендую всем!"',
         rev_author3: "Салем Аль-Балуши - Оман",
         foot_title: "Связаться с Хедром", wa_eg: "WhatsApp Египет", wa_ae: "WhatsApp ОАЭ",
-        ig: "Instagram", fb: "Facebook", copy: "Все права защищены © 2027 | Хедр Эльгандур",
-        book_title: "Бронирование", book_send: "Отправить в WhatsApp"
+        ig: "Instagram", fb: "Facebook", share_btn: "Поделиться", copy: "Все права защищены © 2027 | Хедр Эльгандур",
+        book_title: "Забронировать", book_send: "Отправить в WhatsApp"
     }
 };
-
 function setLang(lang) {
     const html = document.getElementById("htmlTag");
     html.setAttribute("lang", lang);
@@ -78,7 +97,7 @@ function setLang(lang) {
     });
 }
 
-const totalPhotos = 50;
+const totalPhotos = 56;
 let currentLoaded = 0, activePhotoIndex = 1;
 
 function loadMorePhotos() {
@@ -129,8 +148,8 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-function copyPhone(number) {
-    navigator.clipboard.writeText(number).then(() => {
+function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById("copyToast");
         toast.classList.add("show");
         setTimeout(() => toast.classList.remove("show"), 2500);
@@ -139,11 +158,18 @@ function copyPhone(number) {
 
 let countersStarted = false;
 function revealElements() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    const bar = document.getElementById("scrollProgress");
+    if (bar) bar.style.width = progress + "%";
+
     document.querySelectorAll(".reveal").forEach(el => {
         if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add("active");
     });
+
     const scrollBtn = document.getElementById("scrollTopBtn");
-    if (scrollBtn) scrollBtn.style.display = window.scrollY > 400 ? "flex" : "none";
+    if (scrollBtn) scrollBtn.style.display = scrollTop > 400 ? "flex" : "none";
 
     const statsBar = document.querySelector(".stats-bar");
     if (statsBar && !countersStarted && statsBar.getBoundingClientRect().top < window.innerHeight) {
@@ -167,6 +193,8 @@ function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
 function toggleMenu() { document.getElementById("navLinks").classList.toggle("active"); }
 function openBooking() { document.getElementById("bookModal").style.display = "flex"; }
 function closeBooking() { document.getElementById("bookModal").style.display = "none"; }
+function openCV() { document.getElementById("cvModal").style.display = "flex"; }
+function closeCV() { document.getElementById("cvModal").style.display = "none"; }
 
 function openSocial(platform) {
     let url = "";

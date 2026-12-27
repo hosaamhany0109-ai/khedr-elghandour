@@ -10,7 +10,9 @@
 </head>
 <body>
 
-    <!-- 1. شاشة التحميل الملكية (Preloader) -->
+    <div id="scrollProgress"></div>
+    <div id="cameraFlash"></div>
+
     <div id="preloader">
         <div class="loader-content">
             <i class="fa-solid fa-camera-retro fa-spin"></i>
@@ -18,8 +20,19 @@
         </div>
     </div>
 
-    <!-- رسالة تنبيه نسخ الرقم -->
-    <div id="copyToast" class="copy-toast">تم نسخ الرقم بنجاح!</div>
+    <div class="hanging-camera" onclick="triggerFlash()" title="التقط لقطة!">
+        <div class="camera-cord"></div>
+        <div class="camera-body">
+            <div class="camera-flash-dot"></div>
+            <div class="camera-shutter"></div>
+            <div class="camera-lens">
+                <div class="lens-ring"></div>
+                <div class="lens-glass"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="copyToast" class="copy-toast">تم النسخ بنجاح!</div>
 
     <nav class="navbar">
         <div class="logo" data-i18n="logo">خضر <span>الغندور</span></div>
@@ -38,7 +51,7 @@
             <li><a href="#reviews" onclick="toggleMenu()" data-i18n="nav_reviews">آراء العملاء</a></li>
             <li><a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">تواصل معي</a></li>
         </ul>
-        <button class="gold-btn nav-cta" onclick="openBooking()" data-i18n="nav_book">احجز جلسة</button>
+        <button class="pink-btn nav-cta" onclick="openBooking()" data-i18n="nav_book">للحجز الآن</button>
     </nav>
 
     <header id="home" class="hero reveal">
@@ -48,24 +61,27 @@
                 <h1 data-i18n="hero_name">خضر <span>الغندور</span></h1>
                 <p data-i18n="hero_desc">مصور فوتوغرافي محترف بخبرة ميدانية في توثيق أرقى الفعاليات والجلسات بين مصر، عُمان، البحرين، قطر، السعودية، والإمارات.</p>
                 <div class="hero-btns">
-                    <button onclick="openBooking()" class="gold-btn"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="hero_btn1">احجز جلستك الآن</span></button>
+                    <button onclick="openBooking()" class="pink-btn"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="hero_btn1">للحجز الآن</span></button>
                     <a href="#gallery" class="outline-btn" data-i18n="hero_btn2">تصفح المعرض</a>
                 </div>
             </div>
+            
             <div class="hero-img-box">
-                <img src="me.jpg" alt="Khedr Elghandour" class="profile-pic">
+                <img src="my.jpg" alt="Khedr Elghandour" class="profile-pic">
+                <div class="cv-under-photo">
+                    <button onclick="openCV()" class="pink-btn cv-btn">
+                        <i class="fa-solid fa-id-card"></i> <span data-i18n="cv_btn">السيرة الذاتية (CV)</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
-
-    <!-- العدّاد المتحرك للإنجازات -->
     <section id="about" class="stats-bar reveal">
         <div class="stat"><h3>+<span class="counter" data-target="500">0</span></h3><p data-i18n="stat_1">جلسة تصوير</p></div>
         <div class="stat"><h3><span class="counter" data-target="6">0</span></h3><p data-i18n="stat_2">دول عربية</p></div>
         <div class="stat"><h3><span class="counter" data-target="100">0</span>%</h3><p data-i18n="stat_3">جودة واحترافية</p></div>
     </section>
 
-    <!-- معرض الصور -->
     <section id="gallery" class="gallery-sec reveal">
         <div class="sec-head">
             <span data-i18n="gal_sub">أعمالي الفوتوغرافية</span>
@@ -77,7 +93,6 @@
         </div>
     </section>
 
-    <!-- 3. قسم آراء العملاء والنجوم -->
     <section id="reviews" class="reviews-sec reveal">
         <div class="sec-head">
             <span data-i18n="rev_sub">ثقة عملائنا</span>
@@ -107,29 +122,42 @@
         <div class="social-row">
             <div class="s-group">
                 <a href="#" onclick="openSocial('wa_eg'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_eg">واتساب مصر</span></a>
-                <button onclick="copyPhone('+201002237492')" class="copy-btn" title="نسخ الرقم"><i class="fa-regular fa-copy"></i></button>
+                <button onclick="copyText('+201002237492')" class="copy-btn" title="نسخ الرقم"><i class="fa-regular fa-copy"></i></button>
             </div>
             <div class="s-group">
                 <a href="#" onclick="openSocial('wa_ae'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_ae">واتساب الإمارات</span></a>
-                <button onclick="copyPhone('+971566740328')" class="copy-btn" title="نسخ الرقم"><i class="fa-regular fa-copy"></i></button>
+                <button onclick="copyText('+971566740328')" class="copy-btn" title="نسخ الرقم"><i class="fa-regular fa-copy"></i></button>
             </div>
             <a href="#" onclick="openSocial('ig'); return false;" class="s-card"><i class="fa-brands fa-instagram"></i> <span data-i18n="ig">إنستجرام</span></a>
             <a href="#" onclick="openSocial('fb'); return false;" class="s-card"><i class="fa-brands fa-facebook-f"></i> <span data-i18n="fb">فيسبوك</span></a>
+            <button onclick="copyText(window.location.href)" class="s-card"><i class="fa-solid fa-share-nodes"></i> <span data-i18n="share_btn">مشاركة الموقع</span></button>
         </div>
         <p class="copy" data-i18n="copy">جميع الحقوق محفوظة &copy; 2027 | خضر الغندور</p>
     </footer>
 
-    <!-- زر واتساب عائم + 4. زر الصعود للأعلى -->
     <a href="#" onclick="openSocial('wa_eg'); return false;" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
     <button id="scrollTopBtn" onclick="scrollToTop()" class="scroll-top"><i class="fa-solid fa-arrow-up"></i></button>
 
-    <!-- 2. نافذة التكبير مع أسهم التقليب والعداد -->
+    <div class="modal" id="cvModal" onclick="closeCV()">
+        <div class="book-card cv-modal-card" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeCV()">&times;</span>
+            <h3 data-i18n="cv_title">السيرة الذاتية | خضر الغندور</h3>
+            <div class="cv-details">
+                <p><strong data-i18n="cv_job_t">التخصص:</strong> <span data-i18n="cv_job">مصور فوتوغرافي محترف وصانع محتوى بصري</span></p>
+                <p><strong data-i18n="cv_exp_t">الخبرة الميدانية:</strong> <span data-i18n="cv_exp">أكثر من 500 جلسة وتغطية احترافية</span></p>
+                <p><strong data-i18n="cv_loc_t">نطاق العمل الدولي:</strong> <span data-i18n="cv_loc">مصر • الإمارات • سلطنة عُمان • السعودية • قطر • البحرين</span></p>
+                <p><strong data-i18n="cv_skl_t">المهارات:</strong> <span data-i18n="cv_skl">تصوير الأعراس، البورتريه، الفعاليات والمؤتمرات، التصوير التجاري، والمعالجة اللونية الاحترافية</span></p>
+            </div>
+            <button onclick="closeCV(); openBooking();" class="pink-btn full" data-i18n="hero_btn1">للحجز الآن</button>
+        </div>
+    </div>
+
     <div class="modal" id="lightbox" onclick="closeBox()">
         <span class="close">&times;</span>
         <button class="nav-arrow prev-arrow" onclick="changePhoto(-1, event)">&#10094;</button>
         <div class="light-wrapper" onclick="event.stopPropagation()">
             <img id="lightImg" src="">
-            <div id="photoCounter" class="photo-counter">1 / 50</div>
+            <div id="photoCounter" class="photo-counter">1 / 56</div>
         </div>
         <button class="nav-arrow next-arrow" onclick="changePhoto(1, event)">&#10095;</button>
     </div>
@@ -137,7 +165,7 @@
     <div class="modal" id="bookModal">
         <div class="book-card">
             <span class="close" onclick="closeBooking()">&times;</span>
-            <h3 data-i18n="book_title">حجز جلسة تصوير</h3>
+            <h3 data-i18n="book_title">للحجز الآن</h3>
             <input type="text" id="cName" placeholder="الاسم الكريم / Name / Имя">
             <select id="cCountry">
                 <option value="Egypt / مصر">مصر / Egypt / Египет</option>
@@ -151,7 +179,7 @@
                 <option value="201002237492">واتساب مصر (+20)</option>
                 <option value="971566740328">واتساب الإمارات (+971)</option>
             </select>
-            <button onclick="sendBooking()" class="gold-btn full" data-i18n="book_send">إرسال الطلب عبر واتساب</button>
+            <button onclick="sendBooking()" class="pink-btn full" data-i18n="book_send">إرسال الطلب عبر واتساب</button>
         </div>
     </div>
 
