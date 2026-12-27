@@ -10,10 +10,20 @@
 </head>
 <body>
 
+    <!-- 1. شاشة التحميل الملكية (Preloader) -->
+    <div id="preloader">
+        <div class="loader-content">
+            <i class="fa-solid fa-camera-retro fa-spin"></i>
+            <h2>خضر <span>الغندور</span></h2>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه نسخ الرقم -->
+    <div id="copyToast" class="copy-toast">تم نسخ الرقم بنجاح!</div>
+
     <nav class="navbar">
         <div class="logo" data-i18n="logo">خضر <span>الغندور</span></div>
         
-        <!-- أزرار تبديل اللغات الثلاث -->
         <div class="lang-switcher">
             <button onclick="setLang('ar')" class="lang-btn active" id="btn-ar">عربي</button>
             <button onclick="setLang('en')" class="lang-btn" id="btn-en">EN</button>
@@ -25,12 +35,13 @@
             <li><a href="#home" onclick="toggleMenu()" data-i18n="nav_home">الرئيسية</a></li>
             <li><a href="#about" onclick="toggleMenu()" data-i18n="nav_about">من أنا</a></li>
             <li><a href="#gallery" onclick="toggleMenu()" data-i18n="nav_gallery">المعرض</a></li>
+            <li><a href="#reviews" onclick="toggleMenu()" data-i18n="nav_reviews">آراء العملاء</a></li>
             <li><a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">تواصل معي</a></li>
         </ul>
         <button class="gold-btn nav-cta" onclick="openBooking()" data-i18n="nav_book">احجز جلسة</button>
     </nav>
 
-    <header id="home" class="hero">
+    <header id="home" class="hero reveal">
         <div class="hero-grid">
             <div class="hero-text">
                 <span class="tag"><i class="fa-solid fa-camera"></i> <span data-i18n="hero_tag">عدسة توثق اللحظة</span></span>
@@ -47,13 +58,15 @@
         </div>
     </header>
 
-    <section id="about" class="stats-bar">
-        <div class="stat"><h3>+500</h3><p data-i18n="stat_1">جلسة تصوير</p></div>
-        <div class="stat"><h3>6</h3><p data-i18n="stat_2">دول عربية</p></div>
-        <div class="stat"><h3>100%</h3><p data-i18n="stat_3">جودة واحترافية</p></div>
+    <!-- العدّاد المتحرك للإنجازات -->
+    <section id="about" class="stats-bar reveal">
+        <div class="stat"><h3>+<span class="counter" data-target="500">0</span></h3><p data-i18n="stat_1">جلسة تصوير</p></div>
+        <div class="stat"><h3><span class="counter" data-target="6">0</span></h3><p data-i18n="stat_2">دول عربية</p></div>
+        <div class="stat"><h3><span class="counter" data-target="100">0</span>%</h3><p data-i18n="stat_3">جودة واحترافية</p></div>
     </section>
 
-    <section id="gallery" class="gallery-sec">
+    <!-- معرض الصور -->
+    <section id="gallery" class="gallery-sec reveal">
         <div class="sec-head">
             <span data-i18n="gal_sub">أعمالي الفوتوغرافية</span>
             <h2 data-i18n="gal_title">معرض الصور المختارة</h2>
@@ -64,22 +77,61 @@
         </div>
     </section>
 
-    <footer id="contact">
+    <!-- 3. قسم آراء العملاء والنجوم -->
+    <section id="reviews" class="reviews-sec reveal">
+        <div class="sec-head">
+            <span data-i18n="rev_sub">ثقة عملائنا</span>
+            <h2 data-i18n="rev_title">ماذا يقول العملاء عن عدستي؟</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="rev-card">
+                <div class="stars">★★★★★</div>
+                <p data-i18n="rev_1">"تصوير فوق الخيال والتزام تام بالمواعيد، الصور طلعت كأنها لوحات سينمائية. شكراً أستاذ خضر!"</p>
+                <h4 data-i18n="rev_author1">أحمد المنصوري - الإمارات</h4>
+            </div>
+            <div class="rev-card">
+                <div class="stars">★★★★★</div>
+                <p data-i18n="rev_2">"أفضل مصور تعاملت معاه في تغطية الفعاليات، دقة في الإضاءة وسرعة في تسليم الصور بجودة عالية."</p>
+                <h4 data-i18n="rev_author2">سارة محمود - مصر</h4>
+            </div>
+            <div class="rev-card">
+                <div class="stars">★★★★★</div>
+                <p data-i18n="rev_3">"ذوق رفيع واحترافية عالية في التعامل، انصح أي شخص يبحث عن التميز بالتعامل مع خضر الغندور."</p>
+                <h4 data-i18n="rev_author3">سالم البلوشي - سلطنة عُمان</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="reveal">
         <h2 data-i18n="foot_title">تواصل مع خضر الغندور مباشرة</h2>
         <div class="social-row">
-            <a href="#" onclick="openSocial('wa_eg'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_eg">واتساب مصر</span></a>
-            <a href="#" onclick="openSocial('wa_ae'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_ae">واتساب الإمارات</span></a>
+            <div class="s-group">
+                <a href="#" onclick="openSocial('wa_eg'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_eg">واتساب مصر</span></a>
+                <button onclick="copyPhone('+201002237492')" class="copy-btn" title="نسخ الرقم"><i class="fa-regular fa-copy"></i></button>
+            </div>
+            <div class="s-group">
+                <a href="#" onclick="openSocial('wa_ae'); return false;" class="s-card"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="wa_ae">واتساب الإمارات</span></a>
+                <button onclick="copyPhone('+971566740328')" class="copy-btn" title="نسخ الرقم"><i class="fa-regular fa-copy"></i></button>
+            </div>
             <a href="#" onclick="openSocial('ig'); return false;" class="s-card"><i class="fa-brands fa-instagram"></i> <span data-i18n="ig">إنستجرام</span></a>
             <a href="#" onclick="openSocial('fb'); return false;" class="s-card"><i class="fa-brands fa-facebook-f"></i> <span data-i18n="fb">فيسبوك</span></a>
         </div>
         <p class="copy" data-i18n="copy">جميع الحقوق محفوظة &copy; 2027 | خضر الغندور</p>
     </footer>
 
+    <!-- زر واتساب عائم + 4. زر الصعود للأعلى -->
     <a href="#" onclick="openSocial('wa_eg'); return false;" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollTopBtn" onclick="scrollToTop()" class="scroll-top"><i class="fa-solid fa-arrow-up"></i></button>
 
+    <!-- 2. نافذة التكبير مع أسهم التقليب والعداد -->
     <div class="modal" id="lightbox" onclick="closeBox()">
         <span class="close">&times;</span>
-        <img id="lightImg" src="">
+        <button class="nav-arrow prev-arrow" onclick="changePhoto(-1, event)">&#10094;</button>
+        <div class="light-wrapper" onclick="event.stopPropagation()">
+            <img id="lightImg" src="">
+            <div id="photoCounter" class="photo-counter">1 / 50</div>
+        </div>
+        <button class="nav-arrow next-arrow" onclick="changePhoto(1, event)">&#10095;</button>
     </div>
 
     <div class="modal" id="bookModal">

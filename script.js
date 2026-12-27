@@ -1,9 +1,23 @@
+// 1. إخفاء شاشة التحميل الملكية عند فتح الموقع
+window.addEventListener("load", () => {
+    const loader = document.getElementById("preloader");
+    if (loader) {
+        setTimeout(() => {
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
+        }, 600);
+    }
+    revealElements();
+});
+
+// قاموس الترجمة للغات الثلاث (عربي، إنجليزي، روسي)
 const translations = {
     ar: {
         logo: "خضر <span>الغندور</span>",
         nav_home: "الرئيسية",
         nav_about: "من أنا",
         nav_gallery: "المعرض",
+        nav_reviews: "آراء العملاء",
         nav_contact: "تواصل معي",
         nav_book: "احجز جلسة",
         hero_tag: "عدسة توثق اللحظة",
@@ -17,6 +31,14 @@ const translations = {
         gal_sub: "أعمالي الفوتوغرافية",
         gal_title: "معرض الصور المختارة",
         gal_more: "عرض المزيد من الصور",
+        rev_sub: "ثقة عملائنا",
+        rev_title: "ماذا يقول العملاء عن عدستي؟",
+        rev_1: '"تصوير فوق الخيال والتزام تام بالمواعيد، الصور طلعت كأنها لوحات سينمائية. شكراً أستاذ خضر!"',
+        rev_author1: "أحمد المنصوري - الإمارات",
+        rev_2: '"أفضل مصور تعاملت معاه في تغطية الفعاليات، دقة في الإضاءة وسرعة في تسليم الصور بجودة عالية."',
+        rev_author2: "سارة محمود - مصر",
+        rev_3: '"ذوق رفيع واحترافية عالية في التعامل، انصح أي شخص يبحث عن التميز بالتعامل مع خضر الغندور."',
+        rev_author3: "سالم البلوشي - سلطنة عُمان",
         foot_title: "تواصل مع خضر الغندور مباشرة",
         wa_eg: "واتساب مصر",
         wa_ae: "واتساب الإمارات",
@@ -31,6 +53,7 @@ const translations = {
         nav_home: "Home",
         nav_about: "About",
         nav_gallery: "Gallery",
+        nav_reviews: "Reviews",
         nav_contact: "Contact",
         nav_book: "Book Session",
         hero_tag: "Capturing Moments with Luxury",
@@ -44,6 +67,14 @@ const translations = {
         gal_sub: "My Portfolio",
         gal_title: "Selected Photography Works",
         gal_more: "Load More Photos",
+        rev_sub: "Client Trust",
+        rev_title: "What Clients Say About My Lens",
+        rev_1: '"Beyond imagination photography and punctual commitment, the photos look like cinematic paintings. Thank you Khedr!"',
+        rev_author1: "Ahmed Al Mansoori - UAE",
+        rev_2: '"Best photographer I worked with for event coverage, accurate lighting and fast delivery in high quality."',
+        rev_author2: "Sara Mahmoud - Egypt",
+        rev_3: '"High taste and great professionalism, I recommend anyone looking for excellence to work with Khedr Elghandour."',
+        rev_author3: "Salem Al Balushi - Oman",
         foot_title: "Contact Khedr Elghandour Directly",
         wa_eg: "WhatsApp Egypt",
         wa_ae: "WhatsApp UAE",
@@ -58,6 +89,7 @@ const translations = {
         nav_home: "Главная",
         nav_about: "Обо мне",
         nav_gallery: "Галерея",
+        nav_reviews: "Отзывы",
         nav_contact: "Контакты",
         nav_book: "Забронировать",
         hero_tag: "Объектив, запечатлевающий мгновения",
@@ -71,6 +103,14 @@ const translations = {
         gal_sub: "Портфолио",
         gal_title: "Избранные фотографии",
         gal_more: "Показать больше фото",
+        rev_sub: "Доверие клиентов",
+        rev_title: "Отзывы наших клиентов",
+        rev_1: '"Фотографии превзошли все ожидания, настоящие кинокадры. Спасибо большое, Хедр!"',
+        rev_author1: "Ахмед Аль-Мансури - ОАЭ",
+        rev_2: '"Лучший фотограф для мероприятий, идеальный свет и быстрая отдача фото в высоком качестве."',
+        rev_author2: "Сара Махмуд - Египет",
+        rev_3: '"Высокий профессионализм и отличный вкус. Рекомендую всем!"',
+        rev_author3: "Салем Аль-Балуши - Оман",
         foot_title: "Связаться с Хедром Эльгандуром",
         wa_eg: "WhatsApp Египет",
         wa_ae: "WhatsApp ОАЭ",
@@ -81,7 +121,6 @@ const translations = {
         book_send: "Отправить в WhatsApp"
     }
 };
-
 function setLang(lang) {
     const html = document.getElementById("htmlTag");
     html.setAttribute("lang", lang);
@@ -98,9 +137,12 @@ function setLang(lang) {
     });
 }
 
+// 2. معرض الصور وتقليبها بالأسهم (تم التعديل إلى jpg)
 const totalPhotos = 50;
 let currentLoaded = 0;
 const batchSize = 12;
+let activePhotoIndex = 1;
+const imgExtension = "jpg";
 
 function loadMorePhotos() {
     const grid = document.getElementById("galleryGrid");
@@ -109,8 +151,8 @@ function loadMorePhotos() {
     for (let i = currentLoaded + 1; i <= nextLimit; i++) {
         const card = document.createElement("div");
         card.className = "photo-card";
-        const imgName = `photo (${i}).jpg`;
-        card.onclick = () => openBox(imgName);
+        const imgName = `photo (${i}).${imgExtension}`;
+        card.onclick = () => openBox(i);
 
         const img = document.createElement("img");
         img.src = imgName;
@@ -129,20 +171,95 @@ function loadMorePhotos() {
         document.getElementById("loadMoreBtn").style.display = "none";
     }
 }
-
 loadMorePhotos();
 
-function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("active");
+function openBox(index) {
+    activePhotoIndex = index;
+    updateLightbox();
+    document.getElementById("lightbox").style.display = "flex";
 }
 
-function openBox(src) {
-    document.getElementById("lightImg").src = src;
-    document.getElementById("lightbox").style.display = "flex";
+function updateLightbox() {
+    document.getElementById("lightImg").src = `photo (${activePhotoIndex}).${imgExtension}`;
+    document.getElementById("photoCounter").textContent = `${activePhotoIndex} / ${totalPhotos}`;
+}
+
+function changePhoto(step, e) {
+    if (e) e.stopPropagation();
+    activePhotoIndex += step;
+    if (activePhotoIndex > totalPhotos) activePhotoIndex = 1;
+    if (activePhotoIndex < 1) activePhotoIndex = totalPhotos;
+    updateLightbox();
 }
 
 function closeBox() {
     document.getElementById("lightbox").style.display = "none";
+}
+
+// التقليب بأسهم لوحة المفاتيح
+document.addEventListener("keydown", (e) => {
+    const box = document.getElementById("lightbox");
+    if (box && box.style.display === "flex") {
+        if (e.key === "ArrowRight") changePhoto(1);
+        if (e.key === "ArrowLeft") changePhoto(-1);
+        if (e.key === "Escape") closeBox();
+    }
+});
+
+// 3. نسخ الرقم بضغطة واحدة
+function copyPhone(number) {
+    navigator.clipboard.writeText(number).then(() => {
+        const toast = document.getElementById("copyToast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+    });
+}
+
+// 4. حركات الظهور عند التمرير + زر الصعود + العدّاد المتحرك
+let countersStarted = false;
+
+function revealElements() {
+    document.querySelectorAll(".reveal").forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) {
+            el.classList.add("active");
+        }
+    });
+
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    if (scrollBtn) {
+        scrollBtn.style.display = window.scrollY > 400 ? "flex" : "none";
+    }
+
+    const statsBar = document.querySelector(".stats-bar");
+    if (statsBar && !countersStarted && statsBar.getBoundingClientRect().top < window.innerHeight) {
+        countersStarted = true;
+        document.querySelectorAll(".counter").forEach(counter => {
+            const target = +counter.getAttribute("data-target");
+            const step = Math.ceil(target / 40);
+            let count = 0;
+            const updateCount = () => {
+                count += step;
+                if (count < target) {
+                    counter.textContent = count;
+                    setTimeout(updateCount, 30);
+                } else {
+                    counter.textContent = target;
+                }
+            };
+            updateCount();
+        });
+    }
+}
+
+window.addEventListener("scroll", revealElements);
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
 }
 
 function openBooking() {
@@ -153,6 +270,7 @@ function closeBooking() {
     document.getElementById("bookModal").style.display = "none";
 }
 
+// روابط التواصل المضمونة 100%
 function openSocial(platform) {
     let url = "";
     if (platform === 'wa_eg') {
