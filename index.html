@@ -10,8 +10,13 @@
 </head>
 <body oncontextmenu="return false;">
 
+    <canvas id="snowCanvas"></canvas>
     <div id="scrollProgress"></div>
     <div id="cameraFlash"></div>
+
+    <div id="liveToast" class="live-toast">
+        <i class="fa-solid fa-bell"></i> <span id="liveToastText"></span>
+    </div>
 
     <div id="preloader">
         <div class="loader-content">
@@ -23,6 +28,7 @@
     <div class="hanging-camera" onclick="triggerFlash()" title="التقط لقطة!">
         <div class="camera-cord"></div>
         <div class="camera-body">
+            <div class="santa-hat" id="santaHat" style="display:none;"></div>
             <div class="camera-flash-dot"></div>
             <div class="camera-shutter"></div>
             <div class="camera-lens">
@@ -37,10 +43,15 @@
     <nav class="navbar">
         <div class="logo" data-i18n="logo">خضر <span>الغندور</span></div>
         
-        <div class="lang-switcher">
-            <button onclick="setLang('ar')" class="lang-btn active" id="btn-ar">عربي</button>
-            <button onclick="setLang('en')" class="lang-btn" id="btn-en">EN</button>
-            <button onclick="setLang('ru')" class="lang-btn" id="btn-ru">RU</button>
+        <div class="nav-controls">
+            <div class="lang-switcher">
+                <button onclick="setLang('ar')" class="lang-btn active" id="btn-ar">عربي</button>
+                <button onclick="setLang('en')" class="lang-btn" id="btn-en">EN</button>
+                <button onclick="setLang('ru')" class="lang-btn" id="btn-ru">RU</button>
+            </div>
+            <button onclick="toggleDarkMode()" class="theme-btn" id="themeBtn" title="تغيير الإضاءة">
+                <i class="fa-solid fa-moon"></i>
+            </button>
         </div>
 
         <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
@@ -53,6 +64,8 @@
         </ul>
         <button class="pink-btn nav-cta" onclick="openBooking()" data-i18n="nav_book">للحجز الآن</button>
     </nav>
+
+    <div id="nyBanner" class="ny-banner" style="display:none;"></div>
 
     <header id="home" class="hero reveal">
         <div class="hero-grid">
@@ -67,7 +80,7 @@
             </div>
             
             <div class="hero-img-box">
-                <img src="my.jpg?v=2" alt="Khedr Elghandour" class="profile-pic">
+                <img src="my.jpg" alt="Khedr Elghandour" class="profile-pic">
                 <div class="cv-under-photo">
                     <button onclick="openCV()" class="pink-btn cv-btn">
                         <i class="fa-solid fa-id-card"></i> <span data-i18n="cv_btn">السيرة الذاتية (CV)</span>
@@ -149,7 +162,19 @@
             <a href="#" onclick="openSocial('fb'); return false;" class="s-card"><i class="fa-brands fa-facebook-f"></i> <span data-i18n="fb">فيسبوك</span></a>
             <button onclick="copyText(window.location.href)" class="s-card"><i class="fa-solid fa-share-nodes"></i> <span data-i18n="share_btn">مشاركة الموقع</span></button>
         </div>
+
+        <div class="visitors-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="visitors_txt">يشاهد الموقع الآن:</span> <strong id="liveVisitors">14</strong>
+        </div>
+
         <p class="copy" data-i18n="copy">جميع الحقوق محفوظة &copy; 2027 | خضر الغندور</p>
+
+        <div class="dev-credit">
+            <a href="#" onclick="openDevWhatsApp(); return false;" class="dev-badge" title="تواصل مع المبرمج حسام هاني">
+                <i class="fa-solid fa-code"></i> <span data-i18n="dev_by">تصميم وبرمجة: حسام هاني</span>
+            </a>
+        </div>
     </footer>
 
     <a href="#" onclick="openSocial('wa_eg'); return false;" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>

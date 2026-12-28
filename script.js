@@ -5,6 +5,7 @@ window.addEventListener("load", () => {
     }
     revealElements();
     loadSavedReviews();
+    startLiveFeatures();
 });
 
 function triggerFlash() {
@@ -12,6 +13,16 @@ function triggerFlash() {
     if (flash) {
         flash.style.opacity = "0.95";
         setTimeout(() => { flash.style.opacity = "0"; }, 250);
+    }
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    const btn = document.getElementById("themeBtn");
+    if (document.body.classList.contains("dark-mode")) {
+        btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        btn.innerHTML = '<i class="fa-solid fa-moon"></i>';
     }
 }
 
@@ -37,7 +48,8 @@ const translations = {
         rev_3: '"ذوق رفيع واحترافية عالية في التعامل، انصح أي شخص يبحث عن التميز بالتعامل مع خضر الغندور."',
         rev_author3: "سالم البلوشي - سلطنة عُمان",
         foot_title: "تواصل مع خضر الغندور مباشرة", wa_eg: "واتساب مصر", wa_ae: "واتساب الإمارات",
-        ig: "إنستجرام", fb: "فيسبوك", share_btn: "مشاركة الموقع", copy: "جميع الحقوق محفوظة © 2027 | خضر الغندور",
+        ig: "إنستجرام", fb: "فيسبوك", share_btn: "مشاركة الموقع", visitors_txt: "يشاهد الموقع الآن:",
+        copy: "جميع الحقوق محفوظة © 2027 | خضر الغندور", dev_by: "تصميم وبرمجة: حسام هاني",
         book_title: "للحجز الآن", book_send: "إرسال الطلب عبر واتساب"
     },
     en: {
@@ -61,7 +73,8 @@ const translations = {
         rev_3: '"High taste and great professionalism, I recommend Khedr Elghandour to everyone."',
         rev_author3: "Salem Al Balushi - Oman",
         foot_title: "Contact Khedr Directly", wa_eg: "WhatsApp Egypt", wa_ae: "WhatsApp UAE",
-        ig: "Instagram", fb: "Facebook", share_btn: "Share Portfolio", copy: "All Rights Reserved © 2027 | Khedr Elghandour",
+        ig: "Instagram", fb: "Facebook", share_btn: "Share Portfolio", visitors_txt: "Live Visitors:",
+        copy: "All Rights Reserved © 2027 | Khedr Elghandour", dev_by: "Designed & Developed by: Hossam Hany",
         book_title: "Book Now", book_send: "Send via WhatsApp"
     },
     ru: {
@@ -85,7 +98,8 @@ const translations = {
         rev_3: '"Высокий профессионализм и отличный вкус. Рекомендую всем!"',
         rev_author3: "Салем Аль-Балуши - Оман",
         foot_title: "Связаться с Хедром", wa_eg: "WhatsApp Египет", wa_ae: "WhatsApp ОАЭ",
-        ig: "Instagram", fb: "Facebook", share_btn: "Поделиться", copy: "Все права защищены © 2027 | Хедр Эльгандур",
+        ig: "Instagram", fb: "Facebook", share_btn: "Поделиться", visitors_txt: "Сейчас на сайте:",
+        copy: "Все права защищены © 2027 | Хедр Эльгандур", dev_by: "Разработка сайта: Хоссам Хани",
         book_title: "Забронировать", book_send: "Отправить в WhatsApp"
     }
 };
@@ -101,15 +115,37 @@ function setLang(lang) {
     });
 }
 
+function startLiveFeatures() {
+    const messages = [
+        "تم طلب حجز جلسة تصوير من دبي ✨",
+        "عميل من القاهرة يتصفح المعرض الآن 📸",
+        "استفسار جديد لحجز تغطية في مسقط 🇴🇲",
+        "عميل من الرياض شاهد البورتريه الآن 🇸🇦",
+        "تم حجز موعد جديد في الدوحة ✨"
+    ];
+    let idx = 0;
+    setInterval(() => {
+        const toast = document.getElementById("liveToast");
+        const txt = document.getElementById("liveToastText");
+        if (toast && txt) {
+            txt.textContent = messages[idx % messages.length];
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 4000);
+            idx++;
+        }
+    }, 18000);
+
+    setInterval(() => {
+        const v = document.getElementById("liveVisitors");
+        if (v) v.textContent = Math.floor(Math.random() * 11) + 9;
+    }, 9000);
+}
+
 function addNewReview() {
     const name = document.getElementById("revName").value.trim();
     const stars = document.getElementById("revStars").value;
     const text = document.getElementById("revText").value.trim();
-
-    if (!name || !text) {
-        alert("من فضلك اكتب اسمك ورأيك أولاً!");
-        return;
-    }
+    if (!name || !text) { alert("من فضلك اكتب اسمك ورأيك أولاً!"); return; }
 
     const reviewObj = { name, stars, text };
     renderReviewCard(reviewObj);
@@ -129,12 +165,7 @@ function renderReviewCard(rev) {
     const grid = document.getElementById("reviewsGrid");
     const card = document.createElement("div");
     card.className = "rev-card";
-    card.innerHTML = `
-        <span class="new-badge">رأي جديد</span>
-        <div class="stars">${rev.stars}</div>
-        <p>"${rev.text}"</p>
-        <h4>${rev.name}</h4>
-    `;
+    card.innerHTML = `<span class="new-badge">رأي جديد</span><div class="stars">${rev.stars}</div><p>"${rev.text}"</p><h4>${rev.name}</h4>`;
     grid.prepend(card);
 }
 
@@ -206,9 +237,8 @@ let countersStarted = false;
 function revealElements() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollTop / docHeight) * 100;
     const bar = document.getElementById("scrollProgress");
-    if (bar) bar.style.width = progress + "%";
+    if (bar) bar.style.width = ((scrollTop / docHeight) * 100) + "%";
 
     document.querySelectorAll(".reveal").forEach(el => {
         if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add("active");
@@ -251,6 +281,11 @@ function openSocial(platform) {
     window.open(url, "_blank");
 }
 
+function openDevWhatsApp() {
+    const msg = "أهلاً مهندس حسام هاني، أعجبني تصميم موقع خضر الغندور وأرغب في الاستفسار عن تصميم موقع خاص بي.";
+    window.open("https://" + "wa.me/201091220295?text=" + encodeURIComponent(msg), "_blank");
+}
+
 function sendBooking() {
     const name = document.getElementById("cName").value || "New Client";
     const country = document.getElementById("cCountry").value;
@@ -259,3 +294,54 @@ function sendBooking() {
     window.open("https://" + "wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
     closeBooking();
 }
+
+(function initNewYearTheme() {
+    const now = new Date();
+    const startDate = new Date("2026-12-28T00:00:00");
+    const endDate = new Date("2027-01-04T00:00:00");
+    const newYear2027 = new Date("2027-01-01T00:00:00");
+    if (now < startDate || now >= endDate) return;
+
+    const hat = document.getElementById("santaHat");
+    if (hat) hat.style.display = "block";
+
+    const banner = document.getElementById("nyBanner");
+    if (banner) {
+        banner.style.display = "block";
+        const updateCountdown = () => {
+            const diff = newYear2027 - new Date();
+            if (diff <= 0) { banner.innerHTML = "كل سنة وأنتم طيبين 2027 🎉✨ Happy New Year 2027"; return; }
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff / 3600000) % 24);
+            const m = Math.floor((diff / 60000) % 60);
+            banner.innerHTML = `باقي 0${d} يوم و ${h} ساعة و ${m} دقيقة على 2027 🎉`;
+        };
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    }
+
+    const canvas = document.getElementById("snowCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+    window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+
+    const flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 3 + 1.5, s: Math.random() * 1 + 0.5
+    }));
+
+    function drawSnow() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(225, 29, 72, 0.35)";
+        ctx.beginPath();
+        for (let f of flakes) {
+            ctx.moveTo(f.x, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            f.y += f.s;
+            if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        }
+        ctx.fill();
+        requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+})();
